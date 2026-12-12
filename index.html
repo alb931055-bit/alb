@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RUI PENGFEI의 한중 이중 언어 포트폴리오">
+  <title>RUI PENGFEI — Portfolio</title>
+  <style>
+    :root { --ink:#182820; --muted:#65746b; --green:#286047; --lime:#d5ee9d; --paper:#f5f6ef; --line:#dce3d8; --orange:#ef9d68; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:radial-gradient(ellipse at 88% 8%,#e5edda 0,transparent 30%),var(--paper); font-family:Arial,"Noto Sans KR",sans-serif; line-height:1.65; }
+    a { color:inherit; }
+    .wrap { width:min(1100px, calc(100% - 44px)); margin:auto; }
+    header { padding:22px 0; border-bottom:1px solid var(--line); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-size:14px; font-weight:800; letter-spacing:.12em; text-decoration:none; }
+    nav { display:flex; gap:25px; flex-wrap:wrap; }
+    nav a { font-size:13px; color:var(--muted); text-decoration:none; }
+    nav a:hover { color:var(--green); }
+    .hero { padding:94px 0 76px; display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:15px 0 18px; font-size:clamp(42px,7vw,76px); line-height:1.02; letter-spacing:-.055em; }
+    .intro { max-width:620px; color:var(--muted); font-size:17px; }
+    .intro .zh { display:block; margin-top:8px; font-size:15px; }
+    .hero-card { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(145deg,#214b38,#367557); color:#fff; min-height:340px; padding:28px; border-radius:8px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 55px #183a2926; }
+    .hero-card:before,.hero-card:after { content:""; position:absolute; z-index:-1; border:1px solid #ffffff24; border-radius:50%; }
+    .hero-card:before { width:310px;height:310px;right:-120px;top:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06; }
+    .hero-card:after { width:180px;height:180px;right:14px;top:28px; }
+    .hero-card .mark { color:var(--lime); font-size:42px; line-height:1; }
+    .hero-card p { margin:0; font-size:14px; color:#e0e9e2; }
+    .hero-card strong { color:#fff; }
+    .orbit { position:absolute; right:60px; top:54px; width:112px;height:112px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--green);font-size:36px;font-weight:800;box-shadow:0 0 0 10px #d5ee9d20;animation:float 5s ease-in-out infinite; }
+    .hero-tags { display:flex;gap:8px;flex-wrap:wrap;margin-top:12px; }
+    .hero-tags span { padding:5px 10px;border:1px solid #ffffff42;border-radius:99px;font-size:11px; }
+    .button { display:inline-block; margin-top:14px; padding:11px 17px; background:var(--lime); color:var(--ink); text-decoration:none; font-size:13px; font-weight:700; }
+    section { padding:52px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:24px; }
+    h2 { margin:0; font-size:30px; letter-spacing:-.04em; }
+    .sub { margin:4px 0 0; color:var(--muted); font-size:14px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .about-grid p { margin:0; }
+    .about-grid .zh { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .card { position:relative;overflow:hidden;padding:23px; min-height:180px; border:1px solid var(--line); background:#fff; transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+    .card:hover { transform:translateY(-5px);border-color:#b9c9b8;box-shadow:0 15px 32px #1d392012; }
+    .card:after { content:"";position:absolute;right:-28px;bottom:-36px;width:86px;height:86px;border:1px solid #dce8d8;border-radius:50%;box-shadow:0 0 0 13px #dce8d81b; }
+    .number { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.12em; }
+    .card h3 { margin:16px 0 8px; font-size:18px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .card .zh { margin-top:6px; }
+    .skills { display:flex; gap:10px; flex-wrap:wrap; }
+    .skills span { padding:9px 14px; border:1px solid var(--line); background:#fff; font-size:13px; }
+    .roadmap { display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px; }
+    .step { position:relative;padding:22px 24px 16px 0; }
+    .step:not(:last-child):after { content:"";position:absolute;left:18px;right:0;top:39px;height:2px;background:linear-gradient(90deg,var(--green),#dce3d8); }
+    .step-top { display:flex;align-items:center;gap:12px;position:relative;z-index:1; }
+    .step-dot { width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--green);border-radius:50%;background:var(--paper);color:var(--green);font-size:13px;font-weight:800; }
+    .step h3 { margin:14px 0 4px;font-size:17px; }
+    .step p { margin:0;color:var(--muted);font-size:13px; }
+    .step .zh { margin-top:4px; }
+    .visual-label { display:flex;justify-content:space-between;gap:15px;padding-bottom:14px;border-bottom:1px solid #ffffff30;color:#e7eee7;font-size:12px;letter-spacing:.08em; }
+    .visual-label b { color:var(--lime); }
+    .contact { background:var(--green); color:white; padding:34px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .contact p { margin:5px 0 0; color:#e0e9e2; }
+    .contact .zh { font-size:14px; }
+    footer { padding:24px 0 35px; display:flex; justify-content:space-between; gap:16px; color:var(--muted); font-size:12px; }
+    @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)} }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important;animation:none!important;transition:none!important; } }
+    @media(max-width:700px) { .hero { grid-template-columns:1fr; padding:65px 0 50px; } .hero-card { min-height:280px; } .cards { grid-template-columns:1fr; } .about-grid { grid-template-columns:1fr; gap:12px; } .section-head { display:block; } nav { gap:12px; } .contact { display:block; } .roadmap { grid-template-columns:1fr; } .step { padding:10px 0 18px; } .step:not(:last-child):after { left:18px;right:auto;top:46px;bottom:-5px;width:2px;height:auto;background:linear-gradient(var(--green),#dce3d8); } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="#top">RUI PENGFEI</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">소개 / 关于</a><a href="#interests">관심 분야 / 兴趣</a><a href="#work">프로젝트 / 项目</a><a href="#contact">연락 / 联系</a>
+    </nav>
+  </div></header>
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Student Portfolio · 2026</div>
+        <h1>안녕하세요,<br>RUI PENGFEI입니다.</h1>
+        <p class="intro">경영과 디지털 기술에 관심을 가지고 배우고 있습니다.<br>배운 내용을 작은 프로젝트로 직접 만들어 봅니다.<span class="zh">你好，我是 RUI PENGFEI。我对商业和数字技术感兴趣，也会把学到的内容尝试做成小项目。</span></p>
+        <a class="button" href="#about">포트폴리오 보기 / 查看作品集 ↓</a>
+      </div>
+      <aside class="hero-card">
+        <div class="visual-label"><span>MY LEARNING MAP</span><b>01 — 03</b></div>
+        <div class="orbit" aria-hidden="true">✳</div>
+        <div><div class="mark">↗</div><p><strong>관심 키워드 / 兴趣关键词</strong></p><div class="hero-tags"><span>Business</span><span>Digital</span><span>Data</span></div></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="section-head"><div><h2>저를 소개합니다</h2><p class="sub">关于我</p></div></div>
+      <div class="about-grid">
+        <p>저는 새로운 것을 배우고, 배운 내용을 실제로 적용해 보는 것을 좋아합니다. 이 페이지는 HTML과 CSS를 활용해 만든 개인 포트폴리오입니다.</p>
+        <p class="zh">我喜欢学习新知识，并尝试把所学应用到实际内容中。这个页面是我使用 HTML 和 CSS 制作的个人作品集。</p>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-head"><div><h2>관심 분야</h2><p class="sub">感兴趣的领域</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="number">01 / BUSINESS</div><h3>경영과 비즈니스</h3><p>기업과 서비스가 운영되는 방법을 알아갑니다.</p><p class="zh">了解企业与服务的运营方式。</p></article>
+        <article class="card"><div class="number">02 / DIGITAL</div><h3>디지털 서비스</h3><p>기술이 일상과 사용자 경험을 바꾸는 방식에 관심이 있습니다.</p><p class="zh">关注技术如何改变日常生活和用户体验。</p></article>
+        <article class="card"><div class="number">03 / DATA</div><h3>데이터 활용</h3><p>데이터를 보고 더 나은 선택을 하는 방법을 배우고 있습니다.</p><p class="zh">学习如何通过数据做出更好的选择。</p></article>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head"><div><h2>프로젝트</h2><p class="sub">学习项目</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="number">PROJECT 01</div><h3>개인 포트폴리오 웹페이지</h3><p>생성형 AI가 만든 HTML을 수정해 자기소개와 관심 분야를 담았습니다.</p><p class="zh">修改生成式 AI 创建的 HTML，加入个人介绍和兴趣领域。</p></article>
+        <article class="card"><div class="number">PROJECT 02</div><h3>디지털 서비스 아이디어</h3><p>사용자의 불편을 찾아보고 개선 방법을 생각해 보는 학습 주제입니다.</p><p class="zh">观察用户遇到的不便，并思考改进方法。</p></article>
+        <article class="card"><div class="number">LEARNING</div><h3>웹 기초 학습</h3><p>HTML 구조와 CSS 스타일을 연습하고 웹페이지 배포 과정을 익힙니다.</p><p class="zh">练习 HTML 结构与 CSS 样式，学习网页发布流程。</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>배우고 있는 기술</h2><p class="sub">正在学习</p></div></div>
+      <div class="skills"><span>HTML 기초</span><span>CSS 기초</span><span>생성형 AI 활용</span><span>GitHub</span><span>Cloudflare Pages</span></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>배움의 과정</h2><p class="sub">我的学习路线</p></div></div>
+      <div class="roadmap" aria-label="배움의 과정 / 学习路线">
+        <article class="step"><div class="step-top"><span class="step-dot">01</span><span class="number">EXPLORE</span></div><h3>관심 주제 찾기</h3><p>궁금한 주제를 살펴보고 질문을 정리합니다.</p><p class="zh">探索感兴趣的主题，整理问题。</p></article>
+        <article class="step"><div class="step-top"><span class="step-dot">02</span><span class="number">LEARN</span></div><h3>배우고 연습하기</h3><p>자료를 찾아보고 배운 내용을 직접 연습합니다.</p><p class="zh">查找资料，并动手练习学到的内容。</p></article>
+        <article class="step"><div class="step-top"><span class="step-dot">03</span><span class="number">MAKE</span></div><h3>작은 결과물 만들기</h3><p>배운 것을 프로젝트로 정리해 공유합니다.</p><p class="zh">把所学整理成小项目并分享。</p></article>
+      </div>
+    </section>
+
+    <section id="contact"><div class="contact"><div><h2>읽어 주셔서 감사합니다.</h2><p class="zh">感谢阅读我的作品集。</p></div><a class="button" href="#top">맨 위로 ↑</a></div></section>
+  </main>
+  <footer class="wrap"><span>© 2026 RUI PENGFEI</span><span>개인 포트폴리오 / 个人作品集</span></footer>
+</body>
+</html>
